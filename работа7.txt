@@ -1,0 +1,188 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+void showMainMenu() {
+    setlocale(LC_ALL, "RU");
+
+    cout << "[ + ] Переводчик" << endl;
+    cout << "[ 1 ] Русские слова" << endl;
+    cout << "[ 2 ] Английские слова" << endl;
+    cout << "[ 3 ] Выйти" << endl;
+    cout << "Выберите пункт меню: ";
+}
+
+void showRussianWords() {
+    cout << "\n[ + ] Переводчик \"Список русских слов\"" << endl;
+    cout << "[ 1 ] Дом" << endl;
+    cout << "[ 2 ] Дорога" << endl;
+    cout << "[ 3 ] Книга" << endl;
+    cout << "[ 4 ] Стол" << endl;
+    cout << "[ 5 ] Стул" << endl;
+    cout << "[ 6 ] Окно" << endl;
+    cout << "[ 7 ] Дверь" << endl;
+    cout << "[ 8 ] Компьютер" << endl;
+    cout << "[ 9 ] Телефон" << endl;
+    cout << "[ 10 ] Вода" << endl;
+    cout << "[ 11 ] Огонь" << endl;
+    cout << "[ 12 ] Земля" << endl;
+    cout << "[ 13 ] Воздух" << endl;
+    cout << "[ 14 ] Солнце" << endl;
+    cout << "[ 15 ] Луна" << endl;
+    cout << "Выберите номер слова: ";
+}
+
+void showEnglishWords() {
+    cout << "\n[ + ] Переводчик \"Список английских слов\"" << endl;
+    cout << "[ 1 ] House" << endl;
+    cout << "[ 2 ] Road" << endl;
+    cout << "[ 3 ] Book" << endl;
+    cout << "[ 4 ] Table" << endl;
+    cout << "[ 5 ] Chair" << endl;
+    cout << "[ 6 ] Window" << endl;
+    cout << "[ 7 ] Door" << endl;
+    cout << "[ 8 ] Computer" << endl;
+    cout << "[ 9 ] Phone" << endl;
+    cout << "[ 10 ] Water" << endl;
+    cout << "[ 11 ] Fire" << endl;
+    cout << "[ 12 ] Earth" << endl;
+    cout << "[ 13 ] Air" << endl;
+    cout << "[ 14 ] Sun" << endl;
+    cout << "[ 15 ] Moon" << endl;
+    cout << "Выберите номер слова: ";
+}
+
+string getRussianTranslation(int wordNumber) {
+    switch (wordNumber) {
+    case 1: return "house";
+    case 2: return "road";
+    case 3: return "book";
+    case 4: return "table";
+    case 5: return "chair";
+    case 6: return "window";
+    case 7: return "door";
+    case 8: return "computer";
+    case 9: return "phone";
+    case 10: return "water";
+    case 11: return "fire";
+    case 12: return "earth";
+    case 13: return "air";
+    case 14: return "sun";
+    case 15: return "moon";
+    default: return "неизвестное слово";
+    }
+}
+
+string getEnglishTranslation(int wordNumber) {
+    switch (wordNumber) {
+    case 1: return "дом";
+    case 2: return "дорога";
+    case 3: return "книга";
+    case 4: return "стол";
+    case 5: return "стул";
+    case 6: return "окно";
+    case 7: return "дверь";
+    case 8: return "компьютер";
+    case 9: return "телефон";
+    case 10: return "вода";
+    case 11: return "огонь";
+    case 12: return "земля";
+    case 13: return "воздух";
+    case 14: return "солнце";
+    case 15: return "луна";
+    default: return "unknown word";
+    }
+}
+
+string getRussianWord(int wordNumber) {
+    switch (wordNumber) {
+    case 1: return "Дом";
+    case 2: return "Дорога";
+    case 3: return "Книга";
+    case 4: return "Стол";
+    case 5: return "Стул";
+    case 6: return "Окно";
+    case 7: return "Дверь";
+    case 8: return "Компьютер";
+    case 9: return "Телефон";
+    case 10: return "Вода";
+    case 11: return "Огонь";
+    case 12: return "Земля";
+    case 13: return "Воздух";
+    case 14: return "Солнце";
+    case 15: return "Луна";
+    default: return "Неизвестное слово";
+    }
+}
+
+string getEnglishWord(int wordNumber) {
+    switch (wordNumber) {
+    case 1: return "House";
+    case 2: return "Road";
+    case 3: return "Book";
+    case 4: return "Table";
+    case 5: return "Chair";
+    case 6: return "Window";
+    case 7: return "Door";
+    case 8: return "Computer";
+    case 9: return "Phone";
+    case 10: return "Water";
+    case 11: return "Fire";
+    case 12: return "Earth";
+    case 13: return "Air";
+    case 14: return "Sun";
+    case 15: return "Moon";
+    default: return "Unknown word";
+    }
+}
+
+int main() {
+    int choice;
+    int wordNumber;
+
+    do {
+        showMainMenu();
+        cin >> choice;
+
+        switch (choice) {
+        case 1: // Русские слова
+            showRussianWords();
+            cin >> wordNumber;
+            if (wordNumber >= 1 && wordNumber <= 15) {
+                cout << "[ + ] Перевод: " << getRussianWord(wordNumber)
+                    << " -> " << getRussianTranslation(wordNumber) << endl;
+            }
+            else {
+                cout << "[ ! ] Ошибка: выберите номер от 1 до 15" << endl;
+            }
+            break;
+
+        case 2: // Английские слова
+            showEnglishWords();
+            cin >> wordNumber;
+            if (wordNumber >= 1 && wordNumber <= 15) {
+                cout << "[ + ] Перевод: " << getEnglishWord(wordNumber)
+                    << " -> " << getEnglishTranslation(wordNumber) << endl;
+            }
+            else {
+                cout << "[ ! ] Ошибка: выберите номер от 1 до 15" << endl;
+            }
+            break;
+
+        case 3: // Выйти
+            cout << "До свидания!" << endl;
+            break;
+
+        default:
+            cout << "[ ! ] Ошибка: выберите пункт от 1 до 3" << endl;
+            break;
+        }
+
+        cout << endl;
+
+    } while (choice != 3);
+
+    return 0;
+}
